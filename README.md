@@ -55,6 +55,14 @@ cd code && python verify_data.py
 
 Images are matched to labels by `os.listdir` order, without sorting: do not rename, add, or delete files in either image folder.
 
+### Where the images come from
+
+- **JAFFE** — Lyons, Kamachi & Gyoba, *The Japanese Female Facial Expression (JAFFE) Database*, Zenodo, DOI [10.5281/zenodo.14974867](https://doi.org/10.5281/zenodo.14974867). The record ships `jaffe.zip` (12.3 MB) next to a `README_FIRST.txt`; unpacking it yields the 213 TIFFs that appear here as `jaffed_test/jaffedbase/KA.AN1.39.tiff` and so on.
+- **Emotion6** — Peng et al., *A Mixed Bag of Emotions: Model, Predict, and Transfer Emotion Distributions*, CVPR 2015. Distributed as `Emotion6.zip` (181 MB) from the Cornell lab download page <http://chenlab.ece.cornell.edu/downloads.html>, direct link <http://chenlab.ece.cornell.edu/people/kuanchuan/publications/Emotion6.zip>. That host serves plain HTTP only, so `https://` will fail.
+- **Labels** — `emotion6.mat` holds the 168-dimensional features and the 7-bin label distributions that accompany the LDL benchmark release <https://palm.seu.edu.cn/xgeng/LDL/>; `newread.xlsx` holds the six graded JAFFE ratings.
+
+The upstream Emotion6 archive is not numbered the way this repository is. `combined_images/1.jpg … 1980.jpg` is a flattened, numerically ordered copy whose row order matches `emotion6.mat`; rebuilding that folder straight from the original archive will break the pairing.
+
 ## Run
 
 `LDL_algorithm` and the `GLIME.*` imports need `code/` on `PYTHONPATH`.
