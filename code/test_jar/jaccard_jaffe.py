@@ -95,7 +95,7 @@ folder_path = '../GLIME/jaffed_test/jaffedbase'
 # # 调用函数并打印堆叠后的图像数组的形状
 stacked_images = load_tiff_images(folder_path)
 file_path = '../GLIME/jaffed_test/newread.xlsx'
-model_name = "LIMELD"
+model_name = "LIMEFLDL"
 dataset = "JAFFE"
 df = pd.read_excel(file_path)
 df_new = df.iloc[:, 1:-2]

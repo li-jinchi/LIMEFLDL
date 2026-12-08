@@ -99,7 +99,7 @@ def load_tiff_images1(folder_path, target_size=(256, 256)):
 # # # 调用函数并打印堆叠后的图像数组的形状
 # stacked_images = load_tiff_images(folder_path)
 # file_path = 'jaffed_test//newread.xlsx'
-model_name = "LIMELD"
+model_name = "LIMEFLDL"
 dataset = "EMOTION6"
 # df = pd.read_excel(file_path)
 # df_new = df.iloc[:, 1:-2]

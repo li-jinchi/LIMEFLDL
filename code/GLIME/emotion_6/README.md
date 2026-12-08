@@ -1,6 +1,6 @@
 # Emotion6 images
 
-`combined_images/` contains the 1980 JPEGs used by `limeld_emotion6.py` and
+`combined_images/` contains the 1980 JPEGs used by `limelfdl_emotion6.py` and
 `test_lime/pulime_emotion6.py`, named `1.jpg` … `1980.jpg`.
 
 - **Origin.** Emotion6 was introduced in Peng et al., *A Mixed Bag of Emotions:

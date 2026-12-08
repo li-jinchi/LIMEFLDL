@@ -97,7 +97,7 @@ def apply_mask(image, mask, color=(255, 0, 0), alpha=0.4):
                                          masked_image[:, :, c] * (1 - alpha) + color[c] * alpha)
     return masked_image
 if __name__=="__main__":
-    model_name = "LIMELD"
+    model_name = "LIMEFLDL"
     dataset = "EMOTION6"
     #folder_path = 'C://Users//麒麟//Desktop//LDL_interpreter-main//GLIME//fgnet_test//images'
     #folder_path = 'C://Users//麒麟//Desktop//LDL_interpreter-main//GLIME//jaffed_test//jaffedbase'

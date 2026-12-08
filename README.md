@@ -1,29 +1,27 @@
-# iJAFFE = JAFFE — note and reproduction code
+# LIMEFLDL — code, data and an erratum
 
-Companion repository for the note **“iJAFFE = JAFFE: A Note on Dataset Rebranding and Naming Ambiguity, and Misattribution”** (Jia et al., 2025, ICML — dataset naming and Table 2 correction).
+Code and data for the experiments reported in:
 
-| | |
-| --- | --- |
-| Note (Markdown) | [`note/ijaffe_note.md`](note/ijaffe_note.md) |
-| Note (PDF) | [`note/ijaffe_note.pdf`](note/ijaffe_note.pdf) |
-| LaTeX source | [`note/ijaffe_note.tex`](note/ijaffe_note.tex) |
+> Jia, X., Li, J., Lu, Y., & Li, W. (2025). **LIMEFLDL: A Local Interpretable Model-Agnostic Explanations Approach for Label Distribution Learning.** *Proceedings of the 42nd International Conference on Machine Learning* (ICML), PMLR 267:27307–27330. <https://proceedings.mlr.press/v267/jia25d.html>
+
+**Erratum — `JAFFE` = `iJAFFE`.** While preparing this repository the dataset naming in Section 4.1 and Table 1 turned out to be ambiguous: `JAFFE` / `iJAFFE` and `Emotion6` / `iEmo` are the tabular and image representations of the *same* two datasets, not four datasets. Table 2 additionally carries a transcription error in the Emotion6-images row (index 8), where the JAFFE-images result was copied over. Both points are documented in [`note/`](note) — [Markdown](note/README.md), [PDF](note/ijaffe_note.pdf), [LaTeX](note/ijaffe_note.tex).
 
 ## Layout
 
 ```
-note/                         the note (Markdown, PDF, LaTeX)
+note/                         erratum: Markdown, PDF, LaTeX
 code/
 ├── requirements.txt
 ├── verify_data.py            checks the dataset layout
-├── GLIME/                    LIMELD pipeline
-│   ├── limeld_jaffe.py       JAFFE images
-│   ├── limeld_emotion6.py    Emotion6 images
+├── GLIME/                    LIMEFLDL pipeline
+│   ├── limelfdl_jaffe.py     JAFFE images
+│   ├── limelfdl_emotion6.py  Emotion6 images
 │   ├── lime_image.py, lime_base.py, wrappers/, utils/, MultiOutput/
 │   ├── jaffed_test/          213 JAFFE TIFFs + newread.xlsx
 │   ├── emotion_6/            emotion6.mat + 1980 Emotion6 JPEGs
-│   ├── results/              recorded LIMELD logs
+│   ├── results/              recorded LIMEFLDL logs
 │   └── test_result/mse/      output directory for new runs
-├── test_jar/                 Jaccard consistency (LIMELD side)
+├── test_jar/                 Jaccard consistency (LIMEFLDL side)
 │   ├── jaccard_jaffe.py, jaccard_emotion6.py
 │   └── results/
 ├── test_lime/                PULIME baseline (stock LIME)
@@ -61,18 +59,18 @@ Images are matched to labels by `os.listdir` order, without sorting: do not rena
 
 `LDL_algorithm` and the `GLIME.*` imports need `code/` on `PYTHONPATH`.
 
-**LIMELD, JAFFE images**
+**LIMEFLDL, JAFFE images**
 
 ```bash
 cd code/GLIME
-PYTHONPATH=.. python limeld_jaffe.py
+PYTHONPATH=.. python limelfdl_jaffe.py
 ```
 
-**LIMELD, Emotion6 images**
+**LIMEFLDL, Emotion6 images**
 
 ```bash
 cd code/GLIME
-PYTHONPATH=.. python limeld_emotion6.py
+PYTHONPATH=.. python limelfdl_emotion6.py
 ```
 
 **Jaccard consistency, both image sets**
@@ -90,18 +88,6 @@ cd code/test_lime
 PYTHONPATH=.. python pulime_emotion6.py
 ```
 
-Every script reads `N_ROUNDS` from the environment (default 10), e.g. `N_ROUNDS=3 PYTHONPATH=.. python limeld_jaffe.py`.
-
-## Outputs
-
-| script | writes to |
-| --- | --- |
-| `GLIME/limeld_jaffe.py` | `GLIME/JAFFE_Q1_{1..N}_LIMELD.npy`, `GLIME/test_result/mse/LIMELD_JAFFE_faithfulness_*.txt` |
-| `GLIME/limeld_emotion6.py` | `GLIME/EMOTION6_Q1_{1..N}_LIMELD.npy`, `GLIME/test_result/mse/LIMELD_EMOTION6_faithfulness_*.txt` |
-| `test_jar/jaccard_jaffe.py` | `test_jar/results/LIMELD_JAFFE_consistency_jaccard.txt` |
-| `test_jar/jaccard_emotion6.py` | `test_jar/results/LIMELD_EMOTION6_consistency_jaccard.txt` |
-| `test_lime/pulime_emotion6.py` | `test_lime/results/PULIME_EMOTION6_faithfulness_*.txt` |
-
-Each script appends `mean ± std` per metric to its `.txt` file; delete the file before a clean re-run, otherwise results accumulate. The PULIME script rebuilds the full local prediction as `intercept[label] + Σ weights`, because stock LIME keeps only the last label in `explanation.local_pred`.
+Every script reads `N_ROUNDS` from the environment (default 10), e.g. `N_ROUNDS=3 PYTHONPATH=.. python limelfdl_jaffe.py`.
 
 Upstream attribution: see [`NOTICE.md`](NOTICE.md).
