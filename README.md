@@ -1,4 +1,4 @@
-# LIMEFLDL — code, data and a corrigendum
+# LIMEFLDL
 
 Code and data for the experiments reported in:
 
