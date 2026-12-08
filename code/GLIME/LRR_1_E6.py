@@ -120,7 +120,7 @@ if __name__=="__main__":
         ('Flatten Image', flatten_step),
         ('Normalize', Normalizer()),
         ('PCA', PCA(168)),
-        ('LRR', LDL_LRR(max_iterations=500))
+        ('LRR', LDL_LRR_1(max_iterations=500))
     ])
     X_train, X_test, y_train, y_test = train_test_split(stacked_images, y,#df.values,#y,#new_y ,df.values,
                                                         train_size=0.70, random_state=2024)
@@ -207,6 +207,7 @@ if __name__=="__main__":
     # ax2.set_title('Positive/Negative Regions for {}'.format(3))
     # plt.show()
 
+    N_ROUNDS = int(os.environ.get("N_ROUNDS", "10"))
     s1 = 0
     s2 = 0
     s3 = 0
@@ -219,7 +220,7 @@ if __name__=="__main__":
     d4 = []
     d5 = []
     d6 = []
-    for j in range(10):
+    for j in range(N_ROUNDS):
         all_Q1 = []
         for i in range(X_test.shape[0]):
             explanation, data = explainer.explain_instance(X_test[i], simple_rf_pipeline.predict,
@@ -316,17 +317,17 @@ if __name__=="__main__":
     std5 = np.std(d5, ddof=1)
     std6 = np.std(d6, ddof=1)
 
-    array_s1 = np.array2string(s1 / 10)
-    array_s2 = np.array2string(s2 / 10)
-    array_s3 = np.array2string(s3 / 10)
-    array_s4 = np.array2string(s4 / 10)
-    array_s5 = np.array2string(s5 / 10)
-    array_s6 = np.array2string(s6 / 10)
+    array_s1 = np.array2string(s1 / N_ROUNDS)
+    array_s2 = np.array2string(s2 / N_ROUNDS)
+    array_s3 = np.array2string(s3 / N_ROUNDS)
+    array_s4 = np.array2string(s4 / N_ROUNDS)
+    array_s5 = np.array2string(s5 / N_ROUNDS)
+    array_s6 = np.array2string(s6 / N_ROUNDS)
 
     with open(
             f"test_result/mse/{model_name}_{dataset}_faithfulness_chebyshev.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的chebyshev平均值:' + array_s1)
+        file.write(f'{N_ROUNDS}轮忠诚度的chebyshev平均值:' + array_s1)
         file.write('\n')
         file.write(f"{m1} ± {std1}")
         file.write('\n')
@@ -334,7 +335,7 @@ if __name__=="__main__":
     with open(
             f"test_result/mse/{model_name}_{dataset}_faithfulness_clark.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的clark平均值:' + array_s2)
+        file.write(f'{N_ROUNDS}轮忠诚度的clark平均值:' + array_s2)
         file.write('\n')
         file.write(f"{m2} ± {std2}")
         file.write('\n')
@@ -342,7 +343,7 @@ if __name__=="__main__":
     with open(
             f"test_result/mse/{model_name}_{dataset}_faithfulness_canberra.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的canberra平均值:' + array_s3)
+        file.write(f'{N_ROUNDS}轮忠诚度的canberra平均值:' + array_s3)
         file.write('\n')
         file.write(f"{m3} ± {std3}")
         file.write('\n')
@@ -350,7 +351,7 @@ if __name__=="__main__":
     with open(
             f"test_result/mse/{model_name}_{dataset}_faithfulness_kl.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的kl平均值:' + array_s4)
+        file.write(f'{N_ROUNDS}轮忠诚度的kl平均值:' + array_s4)
         file.write('\n')
         file.write(f"{m4} ± {std4}")
         file.write('\n')
@@ -358,7 +359,7 @@ if __name__=="__main__":
     with open(
             f"test_result/mse/{model_name}_{dataset}_faithfulness_cosine.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的cosine平均值:' + array_s5)
+        file.write(f'{N_ROUNDS}轮忠诚度的cosine平均值:' + array_s5)
         file.write('\n')
         file.write(f"{m5} ± {std5}")
         file.write('\n')
@@ -366,7 +367,7 @@ if __name__=="__main__":
     with open(
             f"test_result/mse/{model_name}_{dataset}_faithfulness_intersection.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的intersection平均值:' + array_s6)
+        file.write(f'{N_ROUNDS}轮忠诚度的intersection平均值:' + array_s6)
         file.write('\n')
         file.write(f"{m6} ± {std6}")
         file.write('\n')
