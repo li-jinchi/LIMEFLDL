@@ -1,0 +1,69 @@
+fit done, test set 594, evaluating first 594
+model [1.000e-04 2.100e-03 1.640e-02 5.410e-02 1.450e-02 1.389e-01 7.738e-01] local [1.000e-04 2.100e-03 1.640e-02 5.410e-02 1.450e-02 1.389e-01 7.738e-01]
+10/594  1.4s/img  eta 14 min
+20/594  1.4s/img  eta 14 min
+30/594  1.4s/img  eta 13 min
+40/594  1.4s/img  eta 13 min
+50/594  1.4s/img  eta 13 min
+60/594  1.4s/img  eta 13 min
+70/594  1.4s/img  eta 13 min
+80/594  1.4s/img  eta 12 min
+90/594  1.4s/img  eta 12 min
+100/594  1.4s/img  eta 12 min
+110/594  1.4s/img  eta 12 min
+120/594  1.4s/img  eta 11 min
+130/594  1.4s/img  eta 11 min
+140/594  1.4s/img  eta 11 min
+150/594  1.4s/img  eta 11 min
+160/594  1.4s/img  eta 10 min
+170/594  1.5s/img  eta 10 min
+180/594  1.5s/img  eta 10 min
+190/594  1.5s/img  eta 10 min
+200/594  1.4s/img  eta 10 min
+210/594  1.4s/img  eta 9 min
+220/594  1.4s/img  eta 9 min
+230/594  1.4s/img  eta 9 min
+240/594  1.4s/img  eta 8 min
+250/594  1.4s/img  eta 8 min
+260/594  1.4s/img  eta 8 min
+270/594  1.4s/img  eta 8 min
+280/594  1.4s/img  eta 8 min
+290/594  1.4s/img  eta 7 min
+300/594  1.4s/img  eta 7 min
+310/594  1.4s/img  eta 7 min
+320/594  1.4s/img  eta 7 min
+330/594  1.4s/img  eta 6 min
+340/594  1.4s/img  eta 6 min
+350/594  1.4s/img  eta 6 min
+360/594  1.4s/img  eta 6 min
+370/594  1.4s/img  eta 5 min
+380/594  1.4s/img  eta 5 min
+390/594  1.4s/img  eta 5 min
+400/594  1.4s/img  eta 5 min
+410/594  1.4s/img  eta 4 min
+420/594  1.4s/img  eta 4 min
+430/594  1.5s/img  eta 4 min
+440/594  1.5s/img  eta 4 min
+450/594  1.4s/img  eta 3 min
+460/594  1.5s/img  eta 3 min
+470/594  1.5s/img  eta 3 min
+480/594  1.5s/img  eta 3 min
+490/594  1.5s/img  eta 3 min
+500/594  1.5s/img  eta 2 min
+510/594  1.5s/img  eta 2 min
+520/594  1.5s/img  eta 2 min
+530/594  1.4s/img  eta 2 min
+540/594  1.4s/img  eta 1 min
+550/594  1.4s/img  eta 1 min
+560/594  1.4s/img  eta 1 min
+570/594  1.4s/img  eta 1 min
+580/594  1.4s/img  eta 0 min
+590/594  1.4s/img  eta 0 min
+
+PULIME on first 594 Emotion6 test images (1 pass, mean ± std over images)
+chebyshev    0.000167317 ± 0.00087
+clark        0.00271566 ± 0.016
+canberra     0.00516965 ± 0.028
+kl_divergence -1.42534e-06 ± 0.00021
+cosine       0.999999 ± 6.2e-06
+intersection 0.999817 ± 0.00089

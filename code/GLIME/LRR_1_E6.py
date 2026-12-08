@@ -120,7 +120,7 @@ if __name__=="__main__":
         ('Flatten Image', flatten_step),
         ('Normalize', Normalizer()),
         ('PCA', PCA(168)),
-        ('LRR', LDL_LRR_1(max_iterations=500))
+        ('LRR', LDL_LRR(max_iterations=500))
     ])
     X_train, X_test, y_train, y_test = train_test_split(stacked_images, y,#df.values,#y,#new_y ,df.values,
                                                         train_size=0.70, random_state=2024)
