@@ -1,15 +1,15 @@
-# LIMEFLDL — code, data and an erratum
+# LIMEFLDL — code, data and a corrigendum
 
 Code and data for the experiments reported in:
 
 > Jia, X., Li, J., Lu, Y., & Li, W. (2025). **LIMEFLDL: A Local Interpretable Model-Agnostic Explanations Approach for Label Distribution Learning.** *Proceedings of the 42nd International Conference on Machine Learning* (ICML), PMLR 267:27307–27330. <https://proceedings.mlr.press/v267/jia25d.html>
 
-**Erratum — `JAFFE` = `iJAFFE`.** While preparing this repository the dataset naming in Section 4.1 and Table 1 turned out to be ambiguous: `JAFFE` / `iJAFFE` and `Emotion6` / `iEmo` are the tabular and image representations of the *same* two datasets, not four datasets. Table 2 additionally carries a transcription error in the Emotion6-images row (index 8), where the JAFFE-images result was copied over. Both points are documented in [`note/`](note) — [Markdown](note/README.md), [PDF](note/ijaffe_note.pdf), [LaTeX](note/ijaffe_note.tex).
+**Corrigendum.** The dataset naming in Section 4.1 and Table 1 is ambiguous — `JAFFE` / `iJAFFE` and `Emotion6` / `iEmo` are the tabular and image representations of the *same* two datasets, not four datasets — and Table 2 carries a transcription error in the Emotion6-images row (index 8). The full text is in [`note/`](note): [Markdown](note/README.md), [PDF](note/corrigendum.pdf), [LaTeX](note/corrigendum.tex).
 
 ## Layout
 
 ```
-note/                         erratum: Markdown, PDF, LaTeX
+note/                         corrigendum: Markdown, PDF, LaTeX
 code/
 ├── requirements.txt
 ├── verify_data.py            checks the dataset layout
@@ -89,5 +89,3 @@ PYTHONPATH=.. python pulime_emotion6.py
 ```
 
 Every script reads `N_ROUNDS` from the environment (default 10), e.g. `N_ROUNDS=3 PYTHONPATH=.. python limelfdl_jaffe.py`.
-
-Upstream attribution: see [`NOTICE.md`](NOTICE.md).

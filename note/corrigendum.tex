@@ -17,7 +17,7 @@
 \renewcommand{\arraystretch}{1.15}
 
 % ---------- Metadata ----------
-\title{\bfseries iJAFFE${=}$JAFFE: A Note on Dataset Rebranding and Naming Ambiguity, and Misattribution}
+\title{\bfseries Corrigendum to: LIMEFLDL: A Local Interpretable Model-Agnostic Explanations Approach for Label Distribution Learning}
 
 \author{}
 
@@ -32,7 +32,7 @@
 		International Conference on Machine Learning}, 27307--27330.
 	\url{https://proceedings.mlr.press/v267/jia25d.html}.
 	
-	\noindent The original article contains ambiguity in the description and naming of the JAFFE and Emotion6 datasets and a transcription error in Table~2. These points are noted below.
+	\noindent The original article contains ambiguity in the description and naming of the JAFFE and Emotion6 datasets and a transcription error in Table~2. The corrections are specified below.
 	
 	\paragraph{Dataset nomenclature (Section 4.1 and Table 1).}
 	The designations ``JAFFE'' and ``iJAFFE (Image-JAFFE)'' refer to tabular
@@ -72,38 +72,35 @@
 	$d_{ik}=(\sum_{\ell=1}^{6}r_{i\ell})^{-1}{r_{ik}}$, where $k=1,\ldots,6$.
 	This is a normalized representation constructed for LDL, rather than the original JAFFE annotation scheme.
 	
-	\paragraph{Correction to Table~2.}
+	\paragraph{Correction to Table 2.}
 	When preparing Table~2, the LIMEFLDL results for JAFFE images
 	(index~7) were inadvertently transcribed into the Emotion6 images row
 	(index~8) under the RBF-LDL-LRR black-box model. The LIMEFLDL values
 	for index~8 should be replaced by the following verified results:
 	
 	\begin{center}
-		\begin{minipage}{\linewidth}
-			\centering
-			\small
-			\textbf{Replacement for Table~2, index~8 (LIMEFLDL; Emotion6 images; RBF-LDL-LRR)}\\[0.6em]
-			\textit{Mean $\pm$ standard deviation}\par\medskip
-			\begin{tabular}{@{}lc@{}}
-				\toprule
-				Metric & Verified value \\
-				\midrule
-				Chebyshev   & $0.0085 \pm 0.0000$ \\
-				Clark       & $0.0516 \pm 0.0007$ \\
-				Canberra    & $0.1062 \pm 0.0010$ \\
-				KL          & $0.0006 \pm 0.0000$ \\
-				Cosine      & $0.9995 \pm 0.0000$ \\
-				Intersection& $0.9875 \pm 0.0001$ \\
-				Jaccard     & $0.2050 \pm 0.0583$ \\
-				\bottomrule
-			\end{tabular}
-		\end{minipage}
+		\small
+		\textbf{Replacement for Table~2, index~8 (LIMEFLDL; Emotion6 images; RBF-LDL-LRR)}\\
+		\textit{Mean $\pm$ standard deviation}\par\medskip
+		\begin{tabular}{@{}lc@{}}
+			\toprule
+			Metric & Corrected value \\
+			\midrule
+			Chebyshev   & $0.0085 \pm 0.0000$ \\
+			Clark       & $0.0516 \pm 0.0007$ \\
+			Canberra    & $0.1062 \pm 0.0010$ \\
+			KL          & $0.0006 \pm 0.0000$ \\
+			Cosine      & $0.9995 \pm 0.0000$ \\
+			Intersection& $0.9875 \pm 0.0001$ \\
+			Jaccard     & $0.2050 \pm 0.0583$ \\
+			\bottomrule
+		\end{tabular}
 	\end{center}
 	
 	All other entries in Table~2 remain unchanged.
 	
-	\paragraph{Impact of the correction.}
-	The revised Table~2 values change the metric-wise comparison for
+	\paragraph{Impact of the corrections.}
+	The corrected Table~2 values change the metric-wise comparison for
 	Emotion6 images, with PULIME outperforming LIMEFLDL on most of the
 	reported metrics for that dataset. The results for the tabular datasets
 	and the separately reported experiments in Table~3 are unaffected.
@@ -112,17 +109,17 @@
 	
 	
 	\begin{thebibliography}{3}
-		\bibitem[1]{jaffe}
+		\bibitem{jaffe}
 		Lyons, M. J., Kamachi, M., and Gyoba, J.
 		\emph{The Japanese Female Facial Expression (JAFFE) Dataset}.
 		Zenodo. \url{https://doi.org/10.5281/zenodo.14974867}.
 		
-		\bibitem[2]{lyons2020}
+		\bibitem{lyons2020}
 		Lyons, M. J., Kamachi, M., and Gyoba, J. (2020).
 		Coding facial expressions with Gabor wavelets (IVC special issue).
 		\url{https://arxiv.org/abs/2009.05938}.
 		
-		\bibitem[3]{lyons2021}
+		\bibitem{lyons2021}
 		Lyons, M. J. (2021).
 		``Excavating AI'' re-excavated: Debunking a fallacious account of the JAFFE dataset.
 		\url{https://arxiv.org/abs/2107.13998}.

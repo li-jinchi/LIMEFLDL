@@ -1,8 +1,8 @@
-# iJAFFE = JAFFE: A Note on Dataset Rebranding and Naming Ambiguity, and Misattribution
+# Corrigendum to: LIMEFLDL: A Local Interpretable Model-Agnostic Explanations Approach for Label Distribution Learning
 
-**Original article:** Jia, X., Li, J., Lu, Y., and Li, W. (2025). LIMEFLDL: A Local Interpretable Model-Agnostic Explanations Approach for Label Distribution Learning. *In Proceedings of the 42nd International Conference on Machine Learning*, 27307–27330. <https://proceedings.mlr.press/v267/jia25d.html>
+**Original article:** Jia, X., Li, J., Lu, Y., and Li, W. (2025). LIMEFLDL: A Local Interpretable Model-Agnostic Explanations Approach for Label Distribution Learning. *In Proceedings of the 42nd International Conference on Machine Learning*, 27307–27330. <https://proceedings.mlr.press/v267/jia25d.html>.
 
-The original article contains ambiguity in the description and naming of the JAFFE and Emotion6 datasets and a transcription error in Table 2. These points are noted below.
+The original article contains ambiguity in the description and naming of the JAFFE and Emotion6 datasets and a transcription error in Table 2. The corrections are specified below.
 
 ## Dataset nomenclature (Section 4.1 and Table 1)
 
@@ -21,7 +21,7 @@ No numerical entries in Table 1 are changed. The image-derived feature represent
 
 JAFFE was developed for research on facial-expression perception and representation, not sentiment mining. It contains images from seven posed-expression categories (six basic expressions and neutral), while its graded semantic ratings cover *six* emotion descriptors: sadness, anger, happiness, disgust, fear, and surprise [1–3]. Thus, neutral is an image category, not a seventh graded-rating dimension.
 
-For the LDL experiments, these six ratings were normalized within each instance. Specifically, if $r_{ik}$ is the rating of the $k$-th emotion for instance $i$, the processed label distribution is
+For the LDL experiments, these six ratings were normalized within each instance. Specifically, if $r_{ik}$ is the rating of the $k$th emotion for instance $i$, the processed label distribution is
 
 $$
 d_{ik} = \left(\sum_{\ell=1}^{6} r_{i\ell}\right)^{-1} r_{ik}, \qquad k = 1,\dots,6 .
@@ -31,9 +31,11 @@ This is a normalized representation constructed for LDL, rather than the origina
 
 ## Correction to Table 2
 
-When preparing Table 2, the LIMEFLDL results for JAFFE images (index 7) were inadvertently transcribed into the Emotion6 images row (index 8) under the RBF-LDL-LRR black-box model. The LIMEFLDL values for index 8 should be replaced by the following verified results (mean ± standard deviation):
+When preparing Table 2, the LIMEFLDL results for JAFFE images (index 7) were inadvertently transcribed into the Emotion6 images row (index 8) under the RBF-LDL-LRR black-box model. The LIMEFLDL values for index 8 should be replaced by the following verified results:
 
-| Metric | Verified value |
+**Replacement for Table 2, index 8 (LIMEFLDL; Emotion6 images; RBF-LDL-LRR)** — *mean ± standard deviation*
+
+| Metric | Corrected value |
 | --- | --- |
 | Chebyshev | 0.0085 ± 0.0000 |
 | Clark | 0.0516 ± 0.0007 |
@@ -45,9 +47,9 @@ When preparing Table 2, the LIMEFLDL results for JAFFE images (index 7) were ina
 
 All other entries in Table 2 remain unchanged.
 
-## Impact of the correction
+## Impact of the corrections
 
-The revised Table 2 values change the metric-wise comparison for Emotion6 images, with PULIME outperforming LIMEFLDL on most of the reported metrics for that dataset. The results for the tabular datasets and the separately reported experiments in Table 3 are unaffected. The principal findings concerning the tabular datasets and the stability of the explanations therefore remain unchanged.
+The corrected Table 2 values change the metric-wise comparison for Emotion6 images, with PULIME outperforming LIMEFLDL on most of the reported metrics for that dataset. The results for the tabular datasets and the separately reported experiments in Table 3 are unaffected. The principal findings concerning the tabular datasets and the stability of the explanations therefore remain unchanged.
 
 ## References
 
@@ -57,4 +59,4 @@ The revised Table 2 values change the metric-wise comparison for Emotion6 images
 
 ---
 
-Compiled PDF: [ijaffe_note.pdf](ijaffe_note.pdf) · LaTeX source: [ijaffe_note.tex](ijaffe_note.tex)
+Compiled PDF: [corrigendum.pdf](corrigendum.pdf) · LaTeX source: [corrigendum.tex](corrigendum.tex)
