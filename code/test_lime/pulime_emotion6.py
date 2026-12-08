@@ -126,7 +126,7 @@ if __name__=="__main__":
     pipe_pred_test = simple_rf_pipeline.predict(X_test)
 
     #print("pipe_pred_test",metrics.kl_divergence(y_test,pipe_pred_test))
-    # loaded_all_Q = np.load('sj_image_exp.npy', allow_pickle=True)
+    # loaded_all_Q = np.load('jaffe_image_exp.npy', allow_pickle=True)
 
     kernel_width = 0.25
     segmenter = SegmentationAlgorithm('quickshift', kernel_size=4,
@@ -204,6 +204,7 @@ if __name__=="__main__":
     # ax2.set_title('Positive/Negative Regions for {}'.format(3))
     # plt.show()
 
+    N_ROUNDS = int(os.environ.get("N_ROUNDS", "10"))
     s1 = 0
     s2 = 0
     s3 = 0
@@ -216,14 +217,15 @@ if __name__=="__main__":
     d4 = []
     d5 = []
     d6 = []
-    for j in range(10):
+    for j in range(N_ROUNDS):
         all_Q1 = []
         for i in range(X_test.shape[0]):
-            explanation,labels = explainer.explain_instance(X_test[i], simple_rf_pipeline.predict, labels=list(range(7)),top_labels=None,hide_color=None, num_features=10, num_samples=100,
+            explanation = explainer.explain_instance(X_test[i], simple_rf_pipeline.predict, labels=list(range(7)),top_labels=None,hide_color=None, num_features=10, num_samples=100,
                                               segmentation_fn=segmenter)
-            Q1 = explanation.local_pred
-
-            Q1 = [value[0] for value in Q1.values()]
+            # stock lime keeps only the last label in .local_pred, so rebuild the
+            # full local prediction: intercept + sum of weights (all features present).
+            Q1 = np.array([explanation.intercept[l] + sum(w for _, w in explanation.local_exp[l])
+                           for l in range(7)])
             # Q1=softmax(Q1)
             print('1', metrics.kl_divergence1(pipe_pred_test[i], Q1))
             # Q = explanation.local_pred1
@@ -233,7 +235,7 @@ if __name__=="__main__":
             # print('2', metrics.kl_divergence(labels, Q2))
             all_Q1.append(Q1)
         # 保存每次循环产生的矩阵，这样以后直接使用
-        f1 = f"e6_Q1_{j + 1}_lrr_1.npy"
+        f1 = f"EMOTION6_Q1_{j + 1}_PULIME.npy"
         np.save(f1, all_Q1)
 
 
@@ -248,7 +250,7 @@ if __name__=="__main__":
         # 把numpy转成str
         array_chebyshev = np.array2string(metrics.chebyshev(pipe_pred_test , loaded_all_Q_1))
         with open(
-                "results/lrr_1_e6_faithfulness_chebyshev.txt",
+                "results/PULIME_EMOTION6_faithfulness_chebyshev.txt",
                 "a", encoding="utf-8") as file:
             file.write(f'第{j + 1}轮忠诚度的chebyshev平均值:' + array_chebyshev)
             file.write('\n')
@@ -259,7 +261,7 @@ if __name__=="__main__":
         # 把numpy转成str
         array_clark = np.array2string(metrics.clark(pipe_pred_test , loaded_all_Q_1))
         with open(
-                "results/lrr_1_e6_faithfulness_clark.txt",
+                "results/PULIME_EMOTION6_faithfulness_clark.txt",
                 "a", encoding="utf-8") as file:
             file.write(f'第{j + 1}轮忠诚度的clark平均值:' + array_clark)
             file.write('\n')
@@ -270,7 +272,7 @@ if __name__=="__main__":
         # 把numpy转成str
         array_canberra = np.array2string(metrics.canberra(pipe_pred_test , loaded_all_Q_1))
         with open(
-                "results/lrr_1_e6_faithfulness_canberra.txt",
+                "results/PULIME_EMOTION6_faithfulness_canberra.txt",
                 "a", encoding="utf-8") as file:
             file.write(f'第{j + 1}轮忠诚度的canberra平均值:' + array_canberra)
             file.write('\n')
@@ -281,7 +283,7 @@ if __name__=="__main__":
         # 把numpy转成str
         array_kl = np.array2string(metrics.kl_divergence(pipe_pred_test , loaded_all_Q_1))
         with open(
-                "results/lrr_1_e6_faithfulness_kl.txt",
+                "results/PULIME_EMOTION6_faithfulness_kl.txt",
                 "a", encoding="utf-8") as file:
             file.write(f'第{j + 1}轮忠诚度的kl平均值:' + array_kl)
             file.write('\n')
@@ -292,7 +294,7 @@ if __name__=="__main__":
         # 把numpy转成str
         array_cosine = np.array2string(metrics.cosine(pipe_pred_test , loaded_all_Q_1))
         with open(
-                "results/lrr_1_e6_faithfulness_cosine.txt",
+                "results/PULIME_EMOTION6_faithfulness_cosine.txt",
                 "a", encoding="utf-8") as file:
             file.write(f'第{j + 1}轮忠诚度的cosine平均值:' + array_cosine)
             file.write('\n')
@@ -303,7 +305,7 @@ if __name__=="__main__":
         # 把numpy转成str
         array_intersection = np.array2string(metrics.intersection(pipe_pred_test , loaded_all_Q_1))
         with open(
-                "results/lrr_1_e6_faithfulness_intersection.txt",
+                "results/PULIME_EMOTION6_faithfulness_intersection.txt",
                 "a", encoding="utf-8") as file:
             file.write(f'第{j + 1}轮忠诚度的intersection平均值:' + array_intersection)
             file.write('\n')
@@ -322,57 +324,57 @@ if __name__=="__main__":
     std5 = np.std(d5, ddof=1)
     std6 = np.std(d6, ddof=1)
 
-    array_s1 = np.array2string(s1 / 10)
-    array_s2 = np.array2string(s2 / 10)
-    array_s3 = np.array2string(s3 / 10)
-    array_s4 = np.array2string(s4 / 10)
-    array_s5 = np.array2string(s5 / 10)
-    array_s6 = np.array2string(s6 / 10)
+    array_s1 = np.array2string(s1 / N_ROUNDS)
+    array_s2 = np.array2string(s2 / N_ROUNDS)
+    array_s3 = np.array2string(s3 / N_ROUNDS)
+    array_s4 = np.array2string(s4 / N_ROUNDS)
+    array_s5 = np.array2string(s5 / N_ROUNDS)
+    array_s6 = np.array2string(s6 / N_ROUNDS)
 
     with open(
-            "results/lrr_1_e6_faithfulness_chebyshev.txt",
+            "results/PULIME_EMOTION6_faithfulness_chebyshev.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的chebyshev平均值:' + array_s1)
+        file.write(f'{N_ROUNDS}轮忠诚度的chebyshev平均值:' + array_s1)
         file.write('\n')
         file.write(f"{m1} ± {std1}")
         file.write('\n')
 
     with open(
-            "results/lrr_1_e6_faithfulness_clark.txt",
+            "results/PULIME_EMOTION6_faithfulness_clark.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的clark平均值:' + array_s2)
+        file.write(f'{N_ROUNDS}轮忠诚度的clark平均值:' + array_s2)
         file.write('\n')
         file.write(f"{m2} ± {std2}")
         file.write('\n')
 
     with open(
-            "results/lrr_1_e6_faithfulness_canberra.txt",
+            "results/PULIME_EMOTION6_faithfulness_canberra.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的canberra平均值:' + array_s3)
+        file.write(f'{N_ROUNDS}轮忠诚度的canberra平均值:' + array_s3)
         file.write('\n')
         file.write(f"{m3} ± {std3}")
         file.write('\n')
 
     with open(
-            "results/lrr_1_e6_faithfulness_kl.txt",
+            "results/PULIME_EMOTION6_faithfulness_kl.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的kl平均值:' + array_s4)
+        file.write(f'{N_ROUNDS}轮忠诚度的kl平均值:' + array_s4)
         file.write('\n')
         file.write(f"{m4} ± {std4}")
         file.write('\n')
 
     with open(
-            "results/lrr_1_e6_faithfulness_cosine.txt",
+            "results/PULIME_EMOTION6_faithfulness_cosine.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的cosine平均值:' + array_s5)
+        file.write(f'{N_ROUNDS}轮忠诚度的cosine平均值:' + array_s5)
         file.write('\n')
         file.write(f"{m5} ± {std5}")
         file.write('\n')
 
     with open(
-            "results/lrr_1_e6_faithfulness_intersection.txt",
+            "results/PULIME_EMOTION6_faithfulness_intersection.txt",
             "a", encoding="utf-8") as file:
-        file.write('10轮忠诚度的intersection平均值:' + array_s6)
+        file.write(f'{N_ROUNDS}轮忠诚度的intersection平均值:' + array_s6)
         file.write('\n')
         file.write(f"{m6} ± {std6}")
         file.write('\n')

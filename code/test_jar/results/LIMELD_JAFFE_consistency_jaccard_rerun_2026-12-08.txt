@@ -1,0 +1,32 @@
+第1轮
+排名前20个特征的Jaccard Coefficient平均值为:0.825
+
+第2轮
+排名前20个特征的Jaccard Coefficient平均值为:0.64
+
+第3轮
+排名前20个特征的Jaccard Coefficient平均值为:0.725
+
+第4轮
+排名前20个特征的Jaccard Coefficient平均值为:0.8875
+
+第5轮
+排名前20个特征的Jaccard Coefficient平均值为:0.83666667
+
+第6轮
+排名前20个特征的Jaccard Coefficient平均值为:0.7
+
+第7轮
+排名前20个特征的Jaccard Coefficient平均值为:0.7875
+
+第8轮
+排名前20个特征的Jaccard Coefficient平均值为:0.75083333
+
+第9轮
+排名前20个特征的Jaccard Coefficient平均值为:0.6875
+
+第10轮
+排名前20个特征的Jaccard Coefficient平均值为:0.76666667
+
+0.7606666666666666 ± 0.07580717904698557
+

@@ -15,16 +15,20 @@ note/                         the note (Markdown, PDF, LaTeX)
 code/
 ├── requirements.txt
 ├── verify_data.py            checks the dataset layout
-├── GLIME/                    LIMEFLDL pipeline
-│   ├── LRR_1_SJ.py           JAFFE images    (tag "SJ")
-│   ├── LRR_1_E6.py           Emotion6 images (tag "E6")
+├── GLIME/                    LIMELD pipeline
+│   ├── limeld_jaffe.py       JAFFE images
+│   ├── limeld_emotion6.py    Emotion6 images
 │   ├── lime_image.py, lime_base.py, wrappers/, utils/, MultiOutput/
 │   ├── jaffed_test/          213 JAFFE TIFFs + newread.xlsx
 │   ├── emotion_6/            emotion6.mat + 1980 Emotion6 JPEGs
-│   ├── results/              recorded LIMEFLDL logs
+│   ├── results/              recorded LIMELD logs
 │   └── test_result/mse/      output directory for new runs
-├── test_jar/                 Jaccard consistency (LIMEFLDL side)
+├── test_jar/                 Jaccard consistency (LIMELD side)
+│   ├── jaccard_jaffe.py, jaccard_emotion6.py
+│   └── results/
 ├── test_lime/                PULIME baseline (stock LIME)
+│   ├── pulime_emotion6.py
+│   └── results/
 └── LDL_algorithm/            LDL models and metrics
 ```
 
@@ -57,45 +61,47 @@ Images are matched to labels by `os.listdir` order, without sorting: do not rena
 
 `LDL_algorithm` and the `GLIME.*` imports need `code/` on `PYTHONPATH`.
 
-**LIMEFLDL, Emotion6 images**
+**LIMELD, JAFFE images**
 
 ```bash
 cd code/GLIME
-PYTHONPATH=.. python LRR_1_E6.py
+PYTHONPATH=.. python limeld_jaffe.py
 ```
 
-**LIMEFLDL, JAFFE images**
+**LIMELD, Emotion6 images**
 
 ```bash
 cd code/GLIME
-PYTHONPATH=.. python LRR_1_SJ.py
+PYTHONPATH=.. python limeld_emotion6.py
 ```
 
 **Jaccard consistency, both image sets**
 
 ```bash
 cd code/test_jar
-PYTHONPATH=.. python e6_lrr_1.py
-PYTHONPATH=.. python sj_lrr_1.py
+PYTHONPATH=.. python jaccard_jaffe.py
+PYTHONPATH=.. python jaccard_emotion6.py
 ```
 
 **PULIME baseline, Emotion6 images**
 
 ```bash
 cd code/test_lime
-PYTHONPATH=.. python lrr_1_e6.py
+PYTHONPATH=.. python pulime_emotion6.py
 ```
+
+Every script reads `N_ROUNDS` from the environment (default 10), e.g. `N_ROUNDS=3 PYTHONPATH=.. python limeld_jaffe.py`.
 
 ## Outputs
 
 | script | writes to |
 | --- | --- |
-| `GLIME/LRR_1_E6.py` | `GLIME/{E6}_Q1_{1..10}_LRR_1.npy`, `GLIME/test_result/mse/LRR_1_E6_faithfulness_*.txt` |
-| `GLIME/LRR_1_SJ.py` | `GLIME/{SJ}_Q1_{1..10}_LRR_1.npy`, `GLIME/test_result/mse/LRR_1_SJ_faithfulness_*.txt` |
-| `test_jar/e6_lrr_1.py` | `test_jar/results/LRR_1_E6_consistency_jaccard.txt` |
-| `test_jar/sj_lrr_1.py` | `test_jar/results/LRR_1_sj_consistency_jaccard.txt` |
-| `test_lime/lrr_1_e6.py` | `test_lime/results/lrr_1_e6_faithfulness_*.txt` |
+| `GLIME/limeld_jaffe.py` | `GLIME/JAFFE_Q1_{1..N}_LIMELD.npy`, `GLIME/test_result/mse/LIMELD_JAFFE_faithfulness_*.txt` |
+| `GLIME/limeld_emotion6.py` | `GLIME/EMOTION6_Q1_{1..N}_LIMELD.npy`, `GLIME/test_result/mse/LIMELD_EMOTION6_faithfulness_*.txt` |
+| `test_jar/jaccard_jaffe.py` | `test_jar/results/LIMELD_JAFFE_consistency_jaccard.txt` |
+| `test_jar/jaccard_emotion6.py` | `test_jar/results/LIMELD_EMOTION6_consistency_jaccard.txt` |
+| `test_lime/pulime_emotion6.py` | `test_lime/results/PULIME_EMOTION6_faithfulness_*.txt` |
 
-Each script runs 10 repetitions and appends `mean ± std` per metric to its `.txt` file; delete the file before a clean re-run, otherwise results accumulate.
+Each script appends `mean ± std` per metric to its `.txt` file; delete the file before a clean re-run, otherwise results accumulate. The PULIME script rebuilds the full local prediction as `intercept[label] + Σ weights`, because stock LIME keeps only the last label in `explanation.local_pred`.
 
 Upstream attribution: see [`NOTICE.md`](NOTICE.md).

@@ -23,6 +23,7 @@ from lime_image import LimeImageExplainer
 from wrappers.scikit_image import SegmentationAlgorithm
 import scipy.io as sio
 
+
 def jaccard_coefficient(matrix1, matrix2, threshold=0):
     # 将矩阵转换为二进制形式
     bin_matrix1 = (matrix1 > threshold).astype(int)
@@ -58,7 +59,9 @@ def load_tiff_images(folder_path):
     stacked_images = np.stack([gray2rgb(iimg) for iimg in images], 0)
 
     return stacked_images
-def load_tiff_images1(folder_path,target_size=(256, 256)):
+
+
+def load_tiff_images1(folder_path, target_size=(256, 256)):
     # 创建一个空列表来存储图像数据
     images = []
 
@@ -90,20 +93,23 @@ def load_tiff_images1(folder_path,target_size=(256, 256)):
     else:
         return None  # 如果没有加载任何图像，则返回None
 
-# # 替换为你的TIFF图像文件夹路径
-folder_path = '../GLIME/jaffed_test/jaffedbase'
-# # 调用函数并打印堆叠后的图像数组的形状
-stacked_images = load_tiff_images(folder_path)
-file_path = '../GLIME/jaffed_test/newread.xlsx'
-model_name = "LRR_1"
-dataset = "sj"
-df = pd.read_excel(file_path)
-df_new = df.iloc[:, 1:-2]
-df = df_new
-# folder_path='C://Users//Lenovo//Desktop//LDL_interpreter-main//GLIME//emotion_6//combined_images'
-# stacked_images = load_tiff_images1(folder_path)
-# features_struct = sio.loadmat('C://Users//Lenovo//Desktop//LDL_interpreter-main//dataset//emotion6.mat')
-# y = features_struct['labels']
+
+# # # 替换为你的TIFF图像文件夹路径
+# folder_path = 'jaffed_test//jaffedbase'
+# # # 调用函数并打印堆叠后的图像数组的形状
+# stacked_images = load_tiff_images(folder_path)
+# file_path = 'jaffed_test//newread.xlsx'
+model_name = "LIMELD"
+dataset = "EMOTION6"
+# df = pd.read_excel(file_path)
+# df_new = df.iloc[:, 1:-2]
+# df = df_new
+
+
+folder_path = '../GLIME/emotion_6/combined_images'
+stacked_images = load_tiff_images1(folder_path)
+features_struct = sio.loadmat('../GLIME/emotion_6/emotion6.mat')
+y = features_struct['labels']
 
 class PipeStep(object):
     """
@@ -120,49 +126,50 @@ class PipeStep(object):
         return self._step_func(X)
 
 
-makegray_step = PipeStep(lambda img_list: [rgb2gray(img) for img in img_list])
-flatten_step = PipeStep(lambda img_list: [img.ravel() for img in img_list])
-
+# makegray_step = PipeStep(lambda img_list: [rgb2gray(img) for img in img_list])
+# flatten_step = PipeStep(lambda img_list: [img.ravel() for img in img_list])
+flatten_step = PipeStep(lambda img_list: img_list.reshape(img_list.shape[0], -1))  # 将图像展平
 simple_rf_pipeline = Pipeline([
-    ('Make Gray', makegray_step),
+    #('Make Gray', makegray_step),
     ('Flatten Image', flatten_step),
     ('Normalize', Normalizer()),
-    ('PCA', PCA(149)),#149,168
+    ('PCA', PCA(168)),  # 149,168
     ('SCL', LDL_LRR_1(max_iterations=500))
 ])
-X_train, X_test, y_train, y_test = train_test_split(stacked_images, df.values,#y,#df.values,
+X_train, X_test, y_train, y_test = train_test_split(stacked_images, y,  # y,#df.values,
                                                     train_size=0.70, random_state=2024)
 simple_rf_pipeline.fit(X_train, y_train)
 pipe_pred_test = simple_rf_pipeline.predict(X_test)
 kernel_width = 0.25
-segmenter = SegmentationAlgorithm('quickshift', kernel_size=4,
-                                      max_dist=200, ratio=0.2,
-                                      random_seed=2024)
+
 # 测10轮
-s1=[]
+s1 = []
 for k in range(0, 10):
     random1 = random.randint(0, X_test.shape[0] - 1)
     with open(f"results/{model_name}_{dataset}_consistency_jaccard.txt", "a", encoding="utf-8") as file:
-        file.write(f'第{k+1}轮')
+        file.write(f'第{k + 1}轮')
         file.write('\n')
-
-    explainer = LimeImageExplainer(kernel_width=kernel_width, verbose=False, random_state=2024+k)
-    explanation,data = explainer.explain_instance(X_test[random1],
-                                             classifier_fn=simple_rf_pipeline.predict,
-                                             hide_color=None, num_features=20, num_samples=100,
-                                             segmentation_fn=segmenter)
+    segmenter = SegmentationAlgorithm('quickshift', kernel_size=4,
+                                      max_dist=200, ratio=0.2,
+                                      random_seed=2024)
+    explainer = LimeImageExplainer(kernel_width=kernel_width, verbose=False, random_state=2024 + k)
+    explanation, data = explainer.explain_instance(X_test[random1],
+                                                   classifier_fn=simple_rf_pipeline.predict,
+                                                   hide_color=None, num_features=20, num_samples=100,
+                                                   #distance_metric='l2',
+                                                   segmentation_fn=segmenter)
     exp1 = explanation.local_exp
 
-
-
-    explainer = LimeImageExplainer(kernel_width=kernel_width, verbose=False, random_state=2000+k)
-    explanation,data = explainer.explain_instance(X_test[random1],
-                                             classifier_fn=simple_rf_pipeline.predict,
-                                             hide_color=None, num_features=20, num_samples=100,
-                                             segmentation_fn=segmenter)
+    segmenter = SegmentationAlgorithm('quickshift', kernel_size=4,
+                                      max_dist=200, ratio=0.2,
+                                      random_seed=2024)
+    explainer = LimeImageExplainer(kernel_width=kernel_width, verbose=False, random_state=2000 + k)
+    explanation, data= explainer.explain_instance(X_test[random1],
+                                                   classifier_fn=simple_rf_pipeline.predict,
+                                                   hide_color=None, num_features=20, num_samples=100,
+                                                   #distance_metric='l2',
+                                                   segmentation_fn=segmenter)
     exp2 = explanation.local_exp
-    #print(exp1)
-    #print(exp2)
     s = 0
     for i in range(0, 20):
         for j in range(len(exp2)):
@@ -176,21 +183,24 @@ for k in range(0, 10):
                 # print(f"第{exp1[j][0]}个特征的index_j")
                 # print(f"第{exp1[i][0]}个特征的array_i:{exp1[i][1]}")
                 # print(f"第{exp1[j][0]}个特征的array_j:{exp2[j][1]}")
-                array_jaccard = np.array2string(jaccard_index)
-                # with open("/GLIME/emotion_6/sj_consistency_jaccard22.txt", "a", encoding="utf-8") as file:
+                #array_jaccard = np.array2string(jaccard_index)
+                # with open("/GLIME/emotion_6/jaffe_consistency_jaccard22.txt", "a", encoding="utf-8") as file:
                 #     file.write(f'第{exp1[i][0]}个特征的Jaccard Coefficient:' + array_jaccard)
                 #     file.write('\n')
                 continue
     ave = s / 20
-    array_jaccard = np.array2string(ave)
+    ave_array = np.array([ave])
+    array_jaccard = np.array2string(ave_array)
+
     with open(f"results/{model_name}_{dataset}_consistency_jaccard.txt", "a", encoding="utf-8") as file:
         file.write('排名前20个特征的Jaccard Coefficient平均值为:' + array_jaccard)
         file.write('\n')
         file.write('\n')
     s1.append(ave)
-m1=np.mean(s1)
-n1=np.std(s1, ddof=1)
+m1 = np.mean(s1)
+n1 = np.std(s1, ddof=1)
 with open(f"results/{model_name}_{dataset}_consistency_jaccard.txt", "a", encoding="utf-8") as file:
+    file.write('10轮排名前6个特征的Jaccard Coefficient平均值为:' + array_jaccard)
     file.write(f"{m1} ± {n1}")
     file.write('\n')
     file.write('\n')

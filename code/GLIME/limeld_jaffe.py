@@ -97,8 +97,8 @@ def apply_mask(image, mask, color=(255, 0, 0), alpha=0.4):
                                          masked_image[:, :, c] * (1 - alpha) + color[c] * alpha)
     return masked_image
 if __name__=="__main__":
-    model_name = "LRR_1"
-    dataset = "SJ"
+    model_name = "LIMELD"
+    dataset = "JAFFE"
     #folder_path = 'C://Users//麒麟//Desktop//LDL_interpreter-main//GLIME//fgnet_test//images'
     folder_path = 'jaffed_test/jaffedbase'
     # folder_path='emotion_6/combined_images'
@@ -129,7 +129,7 @@ if __name__=="__main__":
     pipe_pred_test = simple_rf_pipeline.predict(X_test)
 
     #print("pipe_pred_test",metrics.kl_divergence(y_test,pipe_pred_test))
-    # loaded_all_Q = np.load('sj_image_exp.npy', allow_pickle=True)
+    # loaded_all_Q = np.load('jaffe_image_exp.npy', allow_pickle=True)
 
     kernel_width = 0.25
     segmenter = SegmentationAlgorithm('quickshift', kernel_size=4,
