@@ -20,9 +20,6 @@ venv/
 code/GLIME/*.npy
 code/GLIME/test_result/mse/*.txt
 
-# Dataset images that are not redistributed here
-code/GLIME/emotion_6/combined_images/
-
 # OS / editor
 .DS_Store
 Thumbs.db

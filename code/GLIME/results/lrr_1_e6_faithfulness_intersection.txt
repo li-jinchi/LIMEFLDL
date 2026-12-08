@@ -1,0 +1,24 @@
+第1轮忠诚度的intersection平均值:0.99965208
+第2轮忠诚度的intersection平均值:0.99965452
+第3轮忠诚度的intersection平均值:0.99962873
+第4轮忠诚度的intersection平均值:0.99966771
+第5轮忠诚度的intersection平均值:0.99966677
+第6轮忠诚度的intersection平均值:0.99965688
+第7轮忠诚度的intersection平均值:0.99964661
+第8轮忠诚度的intersection平均值:0.99962126
+第9轮忠诚度的intersection平均值:0.99968395
+第10轮忠诚度的intersection平均值:0.99967041
+10轮忠诚度的intersection平均值:0.99965489
+0.999654892241233 ± 1.910913519812435e-05
+第1轮忠诚度的intersection平均值:0.98757039
+第2轮忠诚度的intersection平均值:0.98764616
+第3轮忠诚度的intersection平均值:0.98757663
+第4轮忠诚度的intersection平均值:0.98753135
+第5轮忠诚度的intersection平均值:0.98766003
+第6轮忠诚度的intersection平均值:0.98736251
+第7轮忠诚度的intersection平均值:0.98745776
+第8轮忠诚度的intersection平均值:0.98750695
+第9轮忠诚度的intersection平均值:0.98773266
+第10轮忠诚度的intersection平均值:0.98755926
+10轮忠诚度的intersection平均值:0.98756037
+0.9875603702850639 ± 0.00010578487207812493

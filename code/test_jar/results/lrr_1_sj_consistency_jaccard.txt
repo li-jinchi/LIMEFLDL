@@ -1,0 +1,350 @@
+第1轮
+排名前10个特征的Jaccard Coefficient平均值为:0.125
+
+第2轮
+排名前10个特征的Jaccard Coefficient平均值为:0.25
+
+第3轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.08333333
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.19166667
+
+第3轮
+第1轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.16666667
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.11416667
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.2525
+
+第3轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.29666667
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.28583333
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.405
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.315
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第3轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.36
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.2925
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.415
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.41666667
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:0.3275
+
+第6轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.225
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.35666667
+
+第2轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+第1轮
+
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.18
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.175
+
+第3轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.7
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.3
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.5
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.36666667
+
+第5轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.39166667
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.35833333
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.16666667
+
+第4轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.94444444
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.125
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.72222222
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.125
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:0.91666667
+
+第6轮
+排名前6个特征的Jaccard Coefficient平均值为:0.66666667
+
+第7轮
+排名前6个特征的Jaccard Coefficient平均值为:0.375
+
+第8轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第9轮
+排名前6个特征的Jaccard Coefficient平均值为:0.625
+
+第10轮
+排名前6个特征的Jaccard Coefficient平均值为:0.625
+
+0.6125 ± 0.3162040426222358
+
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.85
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.675
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第6轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第7轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第8轮
+排名前6个特征的Jaccard Coefficient平均值为:0.81666667
+
+第9轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第10轮
+排名前6个特征的Jaccard Coefficient平均值为:0.8
+
+0.8641666666666667 ± 0.0864286260876997
+
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.95
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.75
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.89666667
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第6轮
+排名前6个特征的Jaccard Coefficient平均值为:0.875
+
+第7轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第8轮
+排名前6个特征的Jaccard Coefficient平均值为:0.86666667
+
+第9轮
+排名前6个特征的Jaccard Coefficient平均值为:0.8
+
+第10轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+0.8938333333333335 ± 0.07913907901385062
+
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.975
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第6轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第7轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第8轮
+排名前6个特征的Jaccard Coefficient平均值为:0.9
+
+第9轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第10轮
+排名前6个特征的Jaccard Coefficient平均值为:0.875
+
+0.9650000000000001 ± 0.05163977794943222
+
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.85
+
+第2轮
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.875
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.84166667
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:0.75
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.8
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:0.735
+
+第6轮
+排名前6个特征的Jaccard Coefficient平均值为:0.8
+
+第7轮
+排名前6个特征的Jaccard Coefficient平均值为:0.78333333
+
+第8轮
+排名前6个特征的Jaccard Coefficient平均值为:0.775
+
+第9轮
+排名前6个特征的Jaccard Coefficient平均值为:0.8
+
+第10轮
+排名前6个特征的Jaccard Coefficient平均值为:0.83333333
+
+0.7993333333333333 ± 0.0422894202103599
+
+第1轮
+排名前6个特征的Jaccard Coefficient平均值为:0.93333333
+
+第2轮
+排名前6个特征的Jaccard Coefficient平均值为:0.93
+
+第3轮
+排名前6个特征的Jaccard Coefficient平均值为:1.
+
+第4轮
+排名前6个特征的Jaccard Coefficient平均值为:0.94166667
+
+第5轮
+排名前6个特征的Jaccard Coefficient平均值为:0.79166667
+
+第6轮
+排名前6个特征的Jaccard Coefficient平均值为:0.81666667
+
+第7轮
+排名前6个特征的Jaccard Coefficient平均值为:0.93
+
+第8轮
+排名前6个特征的Jaccard Coefficient平均值为:0.85
+
+第9轮
+排名前6个特征的Jaccard Coefficient平均值为:0.83333333
+
+第10轮
+排名前6个特征的Jaccard Coefficient平均值为:0.94166667
+
+0.8968333333333334 ± 0.0682381903136649
+
+第1轮
+排名前20个特征的Jaccard Coefficient平均值为:0.85833333
+
+第2轮
+排名前20个特征的Jaccard Coefficient平均值为:0.89583333
+
+第3轮
+排名前20个特征的Jaccard Coefficient平均值为:0.8
+
+第4轮
+排名前20个特征的Jaccard Coefficient平均值为:0.775
+
+第5轮
+排名前20个特征的Jaccard Coefficient平均值为:0.65666667
+
+第6轮
+排名前20个特征的Jaccard Coefficient平均值为:0.87083333
+
+第7轮
+排名前20个特征的Jaccard Coefficient平均值为:0.925
+
+第8轮
+排名前20个特征的Jaccard Coefficient平均值为:0.82083333
+
+第9轮
+排名前20个特征的Jaccard Coefficient平均值为:0.625
+
+第10轮
+排名前20个特征的Jaccard Coefficient平均值为:0.675
+
+0.7902499999999999 ± 0.10547880981973416
+

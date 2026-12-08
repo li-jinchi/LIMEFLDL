@@ -13,3 +13,6 @@ openpyxl==3.1.3
 kmedoids==0.3.3
 torch==1.13.1
 torchvision==0.14.1
+
+# Only needed for the PULIME baseline in code/test_lime/ (stock LIME).
+lime==0.2.0.1
