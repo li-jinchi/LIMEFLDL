@@ -221,7 +221,7 @@ if __name__=="__main__":
         all_Q1 = []
         for i in range(X_test.shape[0]):
             explanation = explainer.explain_instance(X_test[i], simple_rf_pipeline.predict, labels=list(range(7)),top_labels=None,hide_color=None, num_features=10, num_samples=100,
-                                              segmentation_fn=segmenter)
+                                              batch_size=100, segmentation_fn=segmenter)
             # stock lime keeps only the last label in .local_pred, so rebuild the
             # full local prediction: intercept + sum of weights (all features present).
             Q1 = np.array([explanation.intercept[l] + sum(w for _, w in explanation.local_exp[l])
